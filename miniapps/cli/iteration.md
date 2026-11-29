@@ -1,0 +1,2 @@
+- [ ] Add `init` command
+- [ ] Add `install` command
