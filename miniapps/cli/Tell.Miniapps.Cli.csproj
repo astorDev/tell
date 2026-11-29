@@ -19,12 +19,16 @@
 
   <ItemGroup Condition="'$(RuntimeIdentifier)' != '' and '$(RuntimeIdentifier)' != 'win-x64'">
     <Content Include="../app/bin/Release/net11.0/$(RuntimeIdentifier)/publish/tell-miniapp"
+             Link="app-template/tell-miniapp"
+             CopyToOutputDirectory="PreserveNewest"
              Pack="true"
              PackagePath="tools/any/$(RuntimeIdentifier)/app-template/" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
     <Content Include="../app/bin/Release/net11.0/win-x64/publish/tell-miniapp.exe"
+             Link="app-template/tell-miniapp.exe"
+             CopyToOutputDirectory="PreserveNewest"
              Pack="true"
              PackagePath="tools/any/win-x64/app-template/" />
   </ItemGroup>
@@ -34,5 +38,25 @@
     <Using Include="NiceShell" />
     <Using Include="Tell" />
   </ItemGroup>
+
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <AppTemplateExecutable Condition="'$(RuntimeIdentifier)' == 'win-x64'">tell-miniapp.exe</AppTemplateExecutable>
+    <AppTemplateExecutable Condition="'$(RuntimeIdentifier)' != 'win-x64'">tell-miniapp</AppTemplateExecutable>
+    <AppTemplatePath>../app/bin/Release/net11.0/$(RuntimeIdentifier)/publish/$(AppTemplateExecutable)</AppTemplatePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AppSource Include="../app/**/*.cs;../app/*.csproj" Exclude="../app/bin/**;../app/obj/**" />
+  </ItemGroup>
+
+  <Target Name="PublishAppTemplate"
+          BeforeTargets="BeforeBuild"
+          Condition="'$(RuntimeIdentifier)' != ''"
+          Inputs="@(AppSource)"
+          Outputs="$(AppTemplatePath)">
+    <MSBuild Projects="../app/Tell.Miniapps.App.csproj"
+             Targets="Restore;Publish"
+             Properties="Configuration=Release;RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=true;PublishAot=true" />
+  </Target>
 
 </Project>

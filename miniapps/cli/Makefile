@@ -1,18 +1,15 @@
 ARGS ?= . --name John
 RID ?= osx-arm64
+SHELL_REFRESH ?= zsh -lic
 
 run:
-	dotnet run -- $(ARGS)
-
-pack-rid:
-	make -C ../app publish RID=$(RID)
-	dotnet pack -c Release -r $(RID)
+	dotnet run -r $(RID) -- $(ARGS)
 
 pack-pointer:
 	dotnet pack -c Release -p:CreateRidSpecificToolPackages=false
 
 install:
-	make pack-rid RID=$(RID)
+	dotnet pack -c Release -r $(RID)
 	make pack-pointer
 	dotnet tool install --global --add-source ./bin/Release Tell.Miniapps.Cli --allow-downgrade
 
@@ -29,8 +26,8 @@ reinstall:
 smoke:
 	make run ARGS="init"
 	make run ARGS="install ../app/greet.Makefile greeter"
-	greeter
-	greeter ../../../ Servus Egor
+	$(SHELL_REFRESH) 'greeter'
+	$(SHELL_REFRESH) 'greeter ../../../ Servus Egor'
 
 path:
 	echo $$PATH | tr ':' '\n'
