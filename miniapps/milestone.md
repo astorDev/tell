@@ -1,0 +1,1 @@
+- [ ] Add [on-install target](README.md#on-install-target) support
