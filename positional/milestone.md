@@ -1,0 +1,1 @@
+- 🤔 Consider `workDir` recognition by `./` prefix. This way if called with `./` and folder doesn't exists it won't be redirected to a default target in the folder. 
