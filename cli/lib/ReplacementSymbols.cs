@@ -4,6 +4,7 @@ public record ReplacementSymbols(Option<Replacement> Option, Argument<Replacemen
 {
     public static Option<Replacement> CreateOption(ReplacementSettings candidate) => new($"--{candidate.KebabedIdentifier}")
     {
+        Aliases = { candidate.OriginalIdentifier },
         Description = $"Replacement for '{candidate.OriginalIdentifier}'.",
         CustomParser = (result) => 
         {

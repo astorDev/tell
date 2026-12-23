@@ -10,6 +10,9 @@ public class ExampleWorkdirTests
     [DataRow("examples", "Hello", "World")]
     [DataRow("examples greet-from-example Servus Egor", "Servus", "Egor")]
     [DataRow("examples Servus Egor", "Servus", "Egor")]
+    [DataRow("examples greet-from-example GREETING=Hi NAME=Ada", "Hi", "Ada")]
+    [DataRow("examples GREETING=Hi NAME=Ada", "Hi", "Ada")]
+    [DataRow("examples greet-from-example NAME=Ada=Byron", "Hello", "Ada=Byron")]
     public void All(string command, string expectedGreeting, string expectedName)
     {
         var result = TellRun.On(command);

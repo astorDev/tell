@@ -18,6 +18,8 @@ public static class ReplacementExtensions
         {
             dictionary[replacement.Identifier] = replacement.Value.ToCommandString(dictionary);
         }
+        
+        dictionary["MAKE"] = "tell";
         return dictionary;
     }
 }

@@ -11,6 +11,7 @@ public class FilesystemTests
     [DataRow("examples", "examples", "Makefile")]
     [DataRow("examples --file CustomMakefile", "examples", "CustomMakefile")]
     [DataRow("--file CustomMakefile", ".", "CustomMakefile")]
+    [DataRow("-f CustomMakefile", ".", "CustomMakefile")]
     [DataRow("--file CustomMakefile examples", "examples", "CustomMakefile")]
     public void OnEmpty(string input, string expectedFolder, string expectedFilename)
     {
