@@ -22,14 +22,23 @@ return await app.RunCliAsync(async (RuleRunner runner) =>
     root.AddLoggingCliOptions();
 
     var workdir = root.Parse(args).GetRequiredValue(WorkingDirectoryCli.ConditionalArgument);
-    var file = new Folder(AppContext.BaseDirectory).File("Makefile");
+    var bundle = new Folder(Path.GetFullPath(AppContext.BaseDirectory));
+    var file = bundle.File("Makefile");
     var makefile = Makefile.From(file);
 
     foreach (var rule in makefile.Rules.Values)
     {
         var ruleCommand = new RuleInfoCommand(rule);
         ruleCommand.AddLoggingCliOptions();
-        ruleCommand.MakeRuleCommand(rule, workdir, runner.Run);
+        ruleCommand.MakeRuleCommand(rule, workdir, parameters =>
+        {
+            var replacements = new Dictionary<string, string>(parameters.Replacements) 
+            { 
+                ["BUNDLE"] = bundle.FullPath
+            };
+
+            return runner.Run(parameters with { Replacements = replacements });
+        });
         root.Add(ruleCommand);
     }
 
